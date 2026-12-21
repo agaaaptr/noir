@@ -355,10 +355,10 @@ function Resolve-Spec {
 # Uses the provisioned Node to compare the requested pin against the version
 # recorded in ~\.noir\install.json.
 function Guard-Downgrade {
-  param([string]$Home)
+  param([string]$NoirHome)
   if (-not $env:NOIR_VERSION) { return }
   if ($env:NOIR_VERSION -eq 'latest' -or $env:NOIR_VERSION -eq 'beta') { return }
-  $record = Join-Path $Home 'install.json'
+  $record = Join-Path $NoirHome 'install.json'
   if (-not (Test-Path $record)) { return }
 
   $env:NOIR_INSTALL_JSON = $record
@@ -381,7 +381,7 @@ function Main {
 
   $spec    = Resolve-Spec
   $home2   = Get-NoirHome
-  Guard-Downgrade -Home $home2
+  Guard-Downgrade -NoirHome $home2
   $cliDir  = Join-Path $home2 'cli'
   $binDir  = Join-Path $home2 'bin'
   New-Item -ItemType Directory -Force -Path $cliDir, $binDir | Out-Null
@@ -410,8 +410,13 @@ function Main {
   }
   Good "Installed $Package$spec."
 
-  # Shim: ~\.noir\bin\noir.cmd -> provisioned node + isolated prefix entry.
-  $cliMain = Join-Path $cliDir 'lib\node_modules\@noir-ai\cli\dist\bin.js'
+  # npm uses `lib/node_modules` for global prefixes on Unix and `node_modules` on Windows.
+  $cliMainCandidates = @(
+    (Join-Path $cliDir 'lib\node_modules\@noir-ai\cli\dist\bin.js'),
+    (Join-Path $cliDir 'node_modules\@noir-ai\cli\dist\bin.js')
+  )
+  $cliMain = $cliMainCandidates | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
+  if (-not $cliMain) { $cliMain = $cliMainCandidates[0] }
   $shim    = Join-Path $binDir 'noir.cmd'
   Write-Atomic -Path $shim -Content "@echo off`r`n`"$($Script:RuntimeNodeBin)`" `"$cliMain`" %*"
 
