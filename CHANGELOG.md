@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.19.5 (2026-12-29)
+
+Windows PowerShell installer
+
+### Fixed
+- The installer uses a separate parameter for the Noir directory so PowerShell can keep its read-only `$HOME` variable.
+- Installer errors now stop the script. The installer checks the CLI under `cli\node_modules` and verifies its version before writing `noir.cmd` and `install.json`.
+- Windows PowerShell 5.1 now preserves the downgrade check's JavaScript quotes. A pin to an older release exits with code 2 before npm runs.
+- Both native installers compare the three numeric version components before the beta number. A newer patch beta can upgrade the previous stable version.
+
+### Upgrade steps
+Run the [Windows installer](docs/how-to/installation.md#windows-installps1-powershell) again if an earlier attempt failed or left a broken shim. No project migration is needed.
+
+## 1.19.5-beta.1 (2026-12-29)
+
+The beta tests the Windows installer changes listed under 1.19.5.
+
 ## 1.19.4 (2026-10-20): dogfood + hook fallback fix + dedup-cache gitignore
 
 ### Fixed
@@ -253,6 +270,10 @@
 
 ---
 
+## 1.11.1 (2026-08-14)
+
+The stable publish stopped after eight packages. The registry lacks `@noir-ai/core`, `@noir-ai/adapters` and `@noir-ai/daemon` at this version. Version 1.11.2 supersedes this partial release.
+
 ## 1.11.0 (2026-08-14): v2 orchestrator TUI: single-surface consolidation + headless host-driving
 
 ### Added
@@ -336,6 +357,10 @@
 
 ### Removed
 - **`.superpowers/` folder**: legacy, no longer in use.
+
+## 1.9.3-beta.1 (2026-08-07)
+
+All eleven packages shipped on the beta channel ahead of 1.9.3. See the 1.9.3 notes above for the terminal UI changes.
 
 ## 1.9.2 (2026-08-07): TUI visual redesign (rounded borders + clear input fields)
 

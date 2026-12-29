@@ -24,9 +24,9 @@ The `noir` grouped home menu: section picker + per-section action lists with hin
 <!-- noir:doc:status -->
 **Latest stable:** `1.19.4` (npm dist-tag `latest`: `npm i @noir-ai/cli` resolves here)
 **Current beta:** `1.19.4-beta.1` (npm dist-tag `beta`: `npm i @noir-ai/cli@beta` to opt in)
-**Source version:** `1.19.4` (clean SemVer in `packages/*/package.json`)
+**Source version:** `1.19.5` (clean SemVer in `packages/*/package.json`)
 
-*Last auto-generated: 2026-10-20T04:21:14.026Z*
+*Last auto-generated: 2026-12-29T09:54:03.084Z*
 <!-- /noir:doc:status -->
 
 ## Quick start

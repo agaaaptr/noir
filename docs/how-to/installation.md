@@ -18,9 +18,9 @@
 <!-- noir:doc:status -->
 **Latest stable:** `1.19.4` (npm dist-tag `latest`: `npm i @noir-ai/cli` resolves here)
 **Current beta:** `1.19.4-beta.1` (npm dist-tag `beta`: `npm i @noir-ai/cli@beta` to opt in)
-**Source version:** `1.19.4` (clean SemVer in `packages/*/package.json`)
+**Source version:** `1.19.5` (clean SemVer in `packages/*/package.json`)
 
-*Last auto-generated: 2026-10-20T04:21:15.358Z*
+*Last auto-generated: 2026-12-29T09:54:05.614Z*
 <!-- /noir:doc:status -->
 
 ---
@@ -93,7 +93,7 @@ curl -fsSL https://raw.githubusercontent.com/agaaaptr/noir/main/scripts/install.
 
 ### Windows (`install.ps1`: PowerShell)
 
-Windows is a first-class install path. The PowerShell installer mirrors `install.sh` and writes a `noir.cmd` shim:
+Use Windows PowerShell 5.1 or PowerShell 7. The installer checks `%USERPROFILE%\.noir\cli\node_modules\@noir-ai\cli\dist\bin.js` before writing the `noir.cmd` shim. If an older installer failed with a read-only `HOME` error or a missing `lib\node_modules` path, rerun the command below.
 
 ```powershell
 # Default (latest channel)
@@ -120,7 +120,7 @@ bash install.sh            # then run it
 ```powershell
 # Windows
 curl.exe -fsSL -o install.ps1 https://raw.githubusercontent.com/agaaaptr/noir/main/scripts/install.ps1
-Get-Content install.ps1 | less           # review it
+Get-Content install.ps1 | Out-Host -Paging           # review it
 powershell -ExecutionPolicy Bypass -File install.ps1
 ```
 

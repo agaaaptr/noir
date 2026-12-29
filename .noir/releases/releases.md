@@ -1,14 +1,14 @@
 # Noir Release Registry
 
 > Auto-generated on every successful release from npm registry + git tags.
-> Last updated: 2026-10-20T04:18:32.747Z
+> Last updated: 2026-12-29T09:55:34.468Z
 
 ## Current
 
-- **Base Version:** `1.19.4`
+- **Base Version:** `1.19.5`
 - **Latest Stable:** `1.19.4`
 - **Latest Beta:** `1.19.4-beta.1`
-- **Next Beta:** `1.19.4-beta.2`
+- **Next Beta:** `1.19.5-beta.1`
 
 ## Stable Releases
 
@@ -26,6 +26,7 @@
 | 1.14.0 | 2026-09-11 | v1.14.0 | 00c2f6b628c08f8f981d6d5d193b0d355fabdedd |
 | 1.13.0 | 2026-09-10 | v1.13.0 | 19efd2a62f7711eb25b070b848ed5ad52758443e |
 | 1.11.2 | 2026-08-14 | v1.11.2 | c222dbca4ced09b456ab5969d2f37d8b19e0011a |
+| 1.11.1 | 2026-08-14 | v1.11.1 | 9485656fb290f8abfb0013028598e628d684dcc8 |
 | 1.11.0 | 2026-08-14 | v1.11.0 | 613893dadeaf56c67f87b2e4eebc3256ba947449 |
 | 1.10.1 | 2026-08-13 | v1.10.1 | 85ba1a7d58dce8cbfc463d0cf973fddd7acc5791 |
 | 1.10.0 | 2026-08-11 | v1.10.0 | 8bc36c0c3d76b06775defea6c67f3857c667e01d |
@@ -67,6 +68,7 @@
 | 1.10.0-beta.1 | 1.10.0-beta.1 | 1 | 2026-08-11 | v1.10.0-beta.1 | 30416f6d8afabd2415c69da99cbbe9000271a6ad |
 | 1.9.4-beta.2 | 1.9.4-beta.2 | 2 | 2026-08-10 | v1.9.4-beta.2 | d4094c5e6d09551abedff36ab7e88662bbab3b55 |
 | 1.9.4-beta.1 | 1.9.4-beta.1 | 1 | 2026-08-10 | v1.9.4-beta.1 | 343b9a9354d9ba8ce017c4017d448f691c59ad3a |
+| 1.9.3-beta.1 | 1.9.3 | 1 | 2026-08-07 | v1.9.3-beta.1 | 28d0dc364e2497bc612b5306df21787acb94781b |
 | 1.9.2-beta.1 | 1.9.2-beta.1 | 1 | 2026-08-07 | v1.9.2-beta.1 | 3559df9868e9398fd85544dd5ac1e7e424ec4c4c |
 | 1.9.1-beta.1 | 1.9.1-beta.1 | 1 | 2026-08-07 | v1.9.1-beta.1 | aa919c908f5fd50f93c91a84c1b522b0569058c5 |
 | 1.9.0-beta.1 | 1.9.0-beta.1 | 1 | 2026-08-06 | v1.9.0-beta.1 | eedf44e304a6972fae268b7c905f19eafe62d4f4 |
