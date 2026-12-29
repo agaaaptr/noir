@@ -24,9 +24,9 @@
 class Noir < Formula
   desc "Discipline, context, and memory layer for any agentic CLI"
   homepage "https://github.com/agaaaptr/noir"
-  url "https://registry.npmjs.org/@noir-ai/cli/-/cli-1.19.4.tgz"
-  sha256 "973bc5d17e34be50acf3c4ce54d84c87e6f50f06c4f3c99f2f8e0146c20ec3a4"
-  version "1.19.4"
+  url "https://registry.npmjs.org/@noir-ai/cli/-/cli-1.19.5.tgz"
+  sha256 "8fcd88de2f8d1c8976363b0a8e9019a835c72196728a1d239d13e2d9a079ec81"
+  version "1.19.5"
   license "MIT"
 
   # Noir requires Node >= 22 (the CLI's package.json `engines.node`).
