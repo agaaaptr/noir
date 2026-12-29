@@ -373,7 +373,30 @@ guard_downgrade() {  # $1 = noir home dir (contains install.json)
   local record="$1/install.json"
   [[ -f "$record" ]] || return 0
   # Node prints the refusal to stderr and exits 2 when target < installed.
-  if ! NOIR_INSTALL_JSON="$record" NOIR_TARGET="$NOIR_VERSION" "$RUNTIME_NODE_BIN" -e 'const fs=require("node:fs");let rec;try{rec=JSON.parse(fs.readFileSync(process.env.NOIR_INSTALL_JSON,"utf8"))}catch{process.exit(0)}const cur=typeof rec.version==="string"?rec.version:"";if(!cur||cur==="0.0.0")process.exit(0);const seg=s=>Number(String(s).replace(/^v/,""))||0;const a=String(process.env.NOIR_TARGET).replace(/^v/,"").split(".");const b=String(cur).replace(/^v/,"").split(".");for(let i=0;i<3;i++){const x=seg(a[i]),y=seg(b[i]);if(x<y){console.error("refusing downgrade to "+process.env.NOIR_TARGET+" (installed "+cur+"). Remove ~/.noir/install.json or install a newer version.");process.exit(2)}if(x>y)process.exit(0)}process.exit(0);'; then
+  if ! NOIR_INSTALL_JSON="$record" NOIR_TARGET="$NOIR_VERSION" "$RUNTIME_NODE_BIN" -e 'const fs = require("node:fs");
+const { NOIR_INSTALL_JSON, NOIR_TARGET } = process.env;
+let record;
+try {
+  record = JSON.parse(fs.readFileSync(NOIR_INSTALL_JSON, "utf8"));
+} catch {
+  process.exit(0);
+}
+function parts(version) {
+  const match = /^v?(\d+)\.(\d+)\.(\d+)(?:-beta\.(\d+))?$/.exec(version);
+  if (!match) return null;
+  const [, major, minor, patch, beta] = match;
+  return [Number(major), Number(minor), Number(patch), beta === undefined ? Infinity : Number(beta)];
+}
+const target = parts(NOIR_TARGET);
+const installed = parts(record?.version);
+if (!installed || !target || record.version === "0.0.0") process.exit(0);
+for (let i = 0; i < target.length; i++) {
+  if (target[i] > installed[i]) break;
+  if (target[i] < installed[i]) {
+    console.error("refusing downgrade to " + NOIR_TARGET + " (installed " + record.version + "). Install a newer version.");
+    process.exit(2);
+  }
+}'; then
     exit 2
   fi
 }

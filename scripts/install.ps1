@@ -44,7 +44,7 @@ function Info { param([string]$Msg) if ($Script:Plain) { Write-Host "==> $Msg" }
 function Note { param([string]$Msg) if ($Script:Plain) { Write-Host "    $Msg" } else { Write-Host "    $Msg" -ForegroundColor DarkGray } }
 function Good { param([string]$Msg) if ($Script:Plain) { Write-Host "[ok] $Msg" } else { Write-Host "[ok] $Msg" -ForegroundColor Green } }
 function Warn { param([string]$Msg) if ($Script:Plain) { Write-Host "[!] $Msg" } else { Write-Host "[!] $Msg" -ForegroundColor Yellow } }
-function Die  { param([string]$Msg) { Write-Error $Msg; exit 1 } }
+function Die  { param([string]$Msg) throw $Msg }
 
 # --- Script dir (so we can locate node-version.env when run from disk) --------
 # When piped through `iex`, $PSScriptRoot is empty — fall back to downloading
@@ -363,9 +363,33 @@ function Guard-Downgrade {
 
   $env:NOIR_INSTALL_JSON = $record
   $env:NOIR_TARGET = $env:NOIR_VERSION
-  $js = 'const fs=require("node:fs");let rec;try{rec=JSON.parse(fs.readFileSync(process.env.NOIR_INSTALL_JSON,"utf8"))}catch{process.exit(0)}const cur=typeof rec.version==="string"?rec.version:"";if(!cur||cur==="0.0.0")process.exit(0);const seg=s=>Number(String(s).replace(/^v/,""))||0;const a=String(process.env.NOIR_TARGET).replace(/^v/,"").split(".");const b=String(cur).replace(/^v/,"").split(".");for(let i=0;i<3;i++){const x=seg(a[i]),y=seg(b[i]);if(x<y){console.error("refusing downgrade to "+process.env.NOIR_TARGET+" (installed "+cur+"). Remove "+process.env.NOIR_INSTALL_JSON+" or install a newer version.");process.exit(2)}if(x>y)process.exit(0)}process.exit(0);'
-  & $Script:RuntimeNodeBin -e $js
-  if ($LASTEXITCODE -eq 2) { exit 2 }
+  $js = 'const fs = require("node:fs");
+const { NOIR_INSTALL_JSON, NOIR_TARGET } = process.env;
+let record;
+try {
+  record = JSON.parse(fs.readFileSync(NOIR_INSTALL_JSON, "utf8"));
+} catch {
+  process.exit(0);
+}
+function parts(version) {
+  const match = /^v?(\d+)\.(\d+)\.(\d+)(?:-beta\.(\d+))?$/.exec(version);
+  if (!match) return null;
+  const [, major, minor, patch, beta] = match;
+  return [Number(major), Number(minor), Number(patch), beta === undefined ? Infinity : Number(beta)];
+}
+const target = parts(NOIR_TARGET);
+const installed = parts(record?.version);
+if (!installed || !target || record.version === "0.0.0") process.exit(0);
+for (let i = 0; i < target.length; i++) {
+  if (target[i] > installed[i]) break;
+  if (target[i] < installed[i]) {
+    console.error("refusing downgrade to " + NOIR_TARGET + " (installed " + record.version + "). Install a newer version.");
+    process.exit(2);
+  }
+}'
+  # Windows PowerShell 5.1 strips embedded quotes from native arguments.
+  $js | & $Script:RuntimeNodeBin -
+  if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 }
 
 # --- Main install -------------------------------------------------------------
@@ -410,24 +434,19 @@ function Main {
   }
   Good "Installed $Package$spec."
 
-  # npm uses `lib/node_modules` for global prefixes on Unix and `node_modules` on Windows.
-  $cliMainCandidates = @(
-    (Join-Path $cliDir 'lib\node_modules\@noir-ai\cli\dist\bin.js'),
-    (Join-Path $cliDir 'node_modules\@noir-ai\cli\dist\bin.js')
-  )
-  $cliMain = $cliMainCandidates | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
-  if (-not $cliMain) { $cliMain = $cliMainCandidates[0] }
-  $shim    = Join-Path $binDir 'noir.cmd'
-  Write-Atomic -Path $shim -Content "@echo off`r`n`"$($Script:RuntimeNodeBin)`" `"$cliMain`" %*"
-
-  # Verify via the provisioned node.
-  $ver = & $Script:RuntimeNodeBin $cliMain --version 2>$null
-  if ($LASTEXITCODE -eq 0 -and $ver) {
-    Good "Verified: noir $ver"
-  } else {
-    Warn "Could not read 'noir --version' (the install may still be usable)."
-    if (-not $ver) { $ver = '0.0.0' }
+  # On Windows npm installs directly under the prefix, without a lib directory.
+  $cliMain = Join-Path $cliDir 'node_modules\@noir-ai\cli\dist\bin.js'
+  if (-not (Test-Path -LiteralPath $cliMain -PathType Leaf)) {
+    Die "npm finished but the Noir entry point is missing at $cliMain."
   }
+  $ver = & $Script:RuntimeNodeBin $cliMain --version
+  if ($LASTEXITCODE -ne 0 -or -not $ver) {
+    Die "Could not verify the installed CLI at $cliMain."
+  }
+  Good "Verified: noir $ver"
+
+  $shim = Join-Path $binDir 'noir.cmd'
+  Write-Atomic -Path $shim -Content "@echo off`r`n`"$($Script:RuntimeNodeBin)`" `"$cliMain`" %*"
 
   # Record install method: ~\.noir\install.json (same shape core's
   # writeInstallRecord() writes). Reflects which runtime backs this install
