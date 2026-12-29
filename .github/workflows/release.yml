@@ -287,17 +287,20 @@ jobs:
             Install (recommended — native installer):
             ```bash
             # macOS / Linux:
-            curl -fsSL https://github.com/agaaaptr/noir/releases/download/${{ github.ref_name }}/install.sh | bash
-            # Windows (PowerShell):
-            irm https://github.com/agaaaptr/noir/releases/download/${{ github.ref_name }}/install.ps1 | iex
+            curl -fsSL https://github.com/agaaaptr/noir/releases/download/${{ github.ref_name }}/install.sh | NOIR_CHANNEL=${{ steps.channel.outputs.tag }} NOIR_VERSION=${{ steps.extract.outputs.version }} bash
+            ```
+            Windows (PowerShell)
+            ```powershell
+            powershell -NoProfile -Command {
+              $env:NOIR_CHANNEL = '${{ steps.channel.outputs.tag }}'
+              $env:NOIR_VERSION = '${{ steps.extract.outputs.version }}'
+              irm https://github.com/agaaaptr/noir/releases/download/${{ github.ref_name }}/install.ps1 | iex
+            }
             ```
 
-            …or via npm:
+            Or install this version with npm
             ```bash
-            # If stable:
-            npm install -g @noir-ai/cli
-            # If beta:
-            npm install -g @noir-ai/cli@${{ steps.channel.outputs.tag }}
+            npm install -g @noir-ai/cli@${{ steps.extract.outputs.version }}
             ```
 
             Verify an installer against its attestation:
@@ -306,7 +309,7 @@ jobs:
             ```
             (See `SHA256SUMS` for the pinned checksums.)
 
-            See [CHANGELOG.md](./docs/CHANGELOG.md) for details.
+            See [CHANGELOG.md](https://github.com/agaaaptr/noir/blob/${{ github.ref_name }}/CHANGELOG.md) for details.
           draft: false
           prerelease: ${{ steps.channel.outputs.type == 'prerelease' }}
           generate_release_notes: true
