@@ -1,14 +1,14 @@
 # Noir Release Registry
 
 > Auto-generated on every successful release from npm registry + git tags.
-> Last updated: 2026-12-29T09:55:34.468Z
+> Last updated: 2026-12-29T11:22:28.756Z
 
 ## Current
 
 - **Base Version:** `1.19.5`
 - **Latest Stable:** `1.19.4`
-- **Latest Beta:** `1.19.4-beta.1`
-- **Next Beta:** `1.19.5-beta.1`
+- **Latest Beta:** `1.19.5-beta.1`
+- **Next Beta:** `1.19.5-beta.2`
 
 ## Stable Releases
 
@@ -49,6 +49,7 @@
 
 | Version | Base | Iteration | Date | Git Tag | Commit |
 |---|---|---|---|---|---|
+| 1.19.5-beta.1 | 1.19.5 | 1 | 2026-12-29 | v1.19.5-beta.1 | c333297f3c199d345d498632fc738dc054a178cb |
 | 1.19.4-beta.1 | 1.19.4 | 1 | 2026-10-20 | v1.19.4-beta.1 | db26390a80c0a5f469badcfbca38b0c9f05bc182 |
 | 1.19.3-beta.1 | 1.19.3 | 1 | 2026-10-19 | v1.19.3-beta.1 | 97510643eeb44c21342afdb91f831ebb1a4bc577 |
 | 1.19.2-beta.1 | 1.19.2 | 1 | 2026-10-15 | v1.19.2-beta.1 | b890b94cd7756fbd2af8f7e874701eea8a20f758 |
