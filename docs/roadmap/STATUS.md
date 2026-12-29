@@ -84,7 +84,7 @@ Implementation status of every Noir capability. **Updated at every checkpoint**:
 
 ## Next milestone
 
-- **1.19.5 prepared.** Publish the Windows installer patch through the beta gate, then promote the verified release to stable.
+- **1.19.5 released (2026-12-29).** All eleven packages are available on `latest` as `1.19.5` and on `beta` as `1.19.5-beta.1`. See the Windows installer recovery instructions in [the changelog](../../CHANGELOG.md#1195-2026-12-29).
 - **1.19.4 released (latest + beta).** dogfood + hook fallback fix + dedup-cache gitignore shipped as 1.19.4 (2026-10-20) on `latest` and `beta` (`1.19.4-beta.1`); `main` + `develop` synced and Homebrew + Scoop bumped. No breaking change, no scaffold migration. Upgrade notes are in `CHANGELOG.md`.
 - **1.19.3 released (latest + beta).** gitignore audit logs + installer downgrade guard + prose sweep shipped as 1.19.3 (2026-10-19) on `latest` and `beta` (`1.19.3-beta.1`); `main` + `develop` synced and Homebrew + Scoop bumped. No breaking change, no scaffold migration. Upgrade notes are in `CHANGELOG.md`.
 - **1.19.2 released (latest + beta).** typo suggestions + hook-command guard shipped as 1.19.2 (2026-10-15) on `latest` and `beta` (`1.19.2-beta.1`); `main` + `develop` synced and Homebrew + Scoop bumped. No breaking change, no scaffold migration. Upgrade notes are in `CHANGELOG.md`.

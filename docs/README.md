@@ -1,7 +1,7 @@
 # Documentation
 
 > Auto-generated documentation index.
-> Last updated: 2026-12-29T09:54:53.896Z
+> Last updated: 2026-12-29T15:04:10.866Z
 
 ## Getting Started
 

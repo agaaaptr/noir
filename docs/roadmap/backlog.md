@@ -136,7 +136,7 @@ This backlog is the consolidation of the former `docs/roadmap/` "v1.x backlog" p
 
 ## Distribution (from C1 grounding)
 
-- **Resolved in 1.19.5 source.** The PowerShell installer avoids the read-only `$HOME` variable, checks the npm entry point under `cli\node_modules` and rejects pinned downgrades on Windows PowerShell 5.1. The CLI provisioning, PATH and Scoop items below remain separate.
+- **Resolved in 1.19.5.** The PowerShell installer avoids the read-only `$HOME` variable, checks the npm entry point under `cli\node_modules` and rejects pinned downgrades on Windows PowerShell 5.1. The CLI provisioning, PATH and Scoop items below remain separate.
 
 - **winget / Chocolatey manifests**: deferred by decision (ADR-0005). Windows is covered by `install.ps1` (primary), Scoop, and npm; revisit if Windows user demand surfaces.
 - **Per-channel update cache**: `~/.noir/update-cache.json` records a single channel; cross-channel isolation is enforced by `latestVersionFromCache` (null on mismatch), but a `Record<channel, version>` shape was deliberately not adopted to preserve the committed `UpdateCache` interface.
